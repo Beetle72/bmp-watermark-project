@@ -65,6 +65,16 @@ CMAKE_BINARY_DIR = /root/bmp-watermark-project/build
 #=============================================================================
 # Targets provided globally by CMake.
 
+# Special rule for the target test
+test:
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Running tests..."
+	/usr/bin/ctest $(ARGS)
+.PHONY : test
+
+# Special rule for the target test
+test/fast: test
+.PHONY : test/fast
+
 # Special rule for the target edit_cache
 edit_cache:
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "No interactive CMake dialog available..."
@@ -129,12 +139,26 @@ watermark/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/watermark.dir/build.make CMakeFiles/watermark.dir/build
 .PHONY : watermark/fast
 
+#=============================================================================
+# Target rules for targets named watermark_tests
+
+# Build rule for target.
+watermark_tests: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 watermark_tests
+.PHONY : watermark_tests
+
+# fast build rule for target.
+watermark_tests/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/watermark_tests.dir/build.make CMakeFiles/watermark_tests.dir/build
+.PHONY : watermark_tests/fast
+
 bmp.o: bmp.cpp.o
 .PHONY : bmp.o
 
 # target to build an object file
 bmp.cpp.o:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/watermark.dir/build.make CMakeFiles/watermark.dir/bmp.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/watermark_tests.dir/build.make CMakeFiles/watermark_tests.dir/bmp.cpp.o
 .PHONY : bmp.cpp.o
 
 bmp.i: bmp.cpp.i
@@ -143,6 +167,7 @@ bmp.i: bmp.cpp.i
 # target to preprocess a source file
 bmp.cpp.i:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/watermark.dir/build.make CMakeFiles/watermark.dir/bmp.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/watermark_tests.dir/build.make CMakeFiles/watermark_tests.dir/bmp.cpp.i
 .PHONY : bmp.cpp.i
 
 bmp.s: bmp.cpp.s
@@ -151,6 +176,7 @@ bmp.s: bmp.cpp.s
 # target to generate assembly for a file
 bmp.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/watermark.dir/build.make CMakeFiles/watermark.dir/bmp.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/watermark_tests.dir/build.make CMakeFiles/watermark_tests.dir/bmp.cpp.s
 .PHONY : bmp.cpp.s
 
 main.o: main.cpp.o
@@ -177,6 +203,30 @@ main.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/watermark.dir/build.make CMakeFiles/watermark.dir/main.cpp.s
 .PHONY : main.cpp.s
 
+tests.o: tests.cpp.o
+.PHONY : tests.o
+
+# target to build an object file
+tests.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/watermark_tests.dir/build.make CMakeFiles/watermark_tests.dir/tests.cpp.o
+.PHONY : tests.cpp.o
+
+tests.i: tests.cpp.i
+.PHONY : tests.i
+
+# target to preprocess a source file
+tests.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/watermark_tests.dir/build.make CMakeFiles/watermark_tests.dir/tests.cpp.i
+.PHONY : tests.cpp.i
+
+tests.s: tests.cpp.s
+.PHONY : tests.s
+
+# target to generate assembly for a file
+tests.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/watermark_tests.dir/build.make CMakeFiles/watermark_tests.dir/tests.cpp.s
+.PHONY : tests.cpp.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -185,13 +235,18 @@ help:
 	@echo "... depend"
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
+	@echo "... test"
 	@echo "... watermark"
+	@echo "... watermark_tests"
 	@echo "... bmp.o"
 	@echo "... bmp.i"
 	@echo "... bmp.s"
 	@echo "... main.o"
 	@echo "... main.i"
 	@echo "... main.s"
+	@echo "... tests.o"
+	@echo "... tests.i"
+	@echo "... tests.s"
 .PHONY : help
 
 
