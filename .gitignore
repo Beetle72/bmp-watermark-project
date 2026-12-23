@@ -1,0 +1,10 @@
+build/
+watermark
+watermark.exe
+watermark_tests
+watermark_tests.exe
+examples/copy.bmp
+test_copy.bmp
+test_result.bmp
+test_invalid.bmp
+cli_result.bmp

@@ -1,0 +1,22 @@
+name: C++ CI
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Configure
+        run: cmake -S . -B "$RUNNER_TEMP/bmp-build"
+
+      - name: Build
+        run: cmake --build "$RUNNER_TEMP/bmp-build"
+
+      - name: Run tests
+        run: ctest --test-dir "$RUNNER_TEMP/bmp-build" --output-on-failure
