@@ -13,6 +13,7 @@ public:
     int width() const { return width_; }
     int height() const { return height_; }
     int bitDepth() const { return bit_depth_; }
+    const std::vector<std::uint8_t>& pixels() const { return pixels_; }
 
 private:
     std::int32_t width_ = 0;
