@@ -1,5 +1,0 @@
-/root/bmp-watermark-project/build/CMakeFiles/watermark.dir
-/root/bmp-watermark-project/build/CMakeFiles/watermark_tests.dir
-/root/bmp-watermark-project/build/CMakeFiles/test.dir
-/root/bmp-watermark-project/build/CMakeFiles/edit_cache.dir
-/root/bmp-watermark-project/build/CMakeFiles/rebuild_cache.dir

@@ -1,7 +1,0 @@
-{
-	"InstallScripts" : 
-	[
-		"/root/bmp-watermark-project/build/cmake_install.cmake"
-	],
-	"Parallel" : false
-}
