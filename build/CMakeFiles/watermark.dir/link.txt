@@ -1,0 +1,1 @@
+/usr/bin/c++ -g -Wl,--dependency-file=CMakeFiles/watermark.dir/link.d CMakeFiles/watermark.dir/main.cpp.o CMakeFiles/watermark.dir/bmp.cpp.o -o watermark

@@ -1,0 +1,14 @@
+[
+{
+  "directory": "/root/bmp-watermark-project/build",
+  "command": "/usr/bin/c++   -g -std=c++17 -o CMakeFiles/watermark.dir/main.cpp.o -c /root/bmp-watermark-project/main.cpp",
+  "file": "/root/bmp-watermark-project/main.cpp",
+  "output": "CMakeFiles/watermark.dir/main.cpp.o"
+},
+{
+  "directory": "/root/bmp-watermark-project/build",
+  "command": "/usr/bin/c++   -g -std=c++17 -o CMakeFiles/watermark.dir/bmp.cpp.o -c /root/bmp-watermark-project/bmp.cpp",
+  "file": "/root/bmp-watermark-project/bmp.cpp",
+  "output": "CMakeFiles/watermark.dir/bmp.cpp.o"
+}
+]
